@@ -9,7 +9,7 @@ DESCRIPTION="Grok Bot desktop agent"
 HOMEPAGE="https://x.ai/bot"
 
 # Stable-channel commit. The deb URL is keyed by this commit.
-GROK_BOT_COMMIT="ac942b3e91e8891c45b496c5a401c5be5ca37abd"
+GROK_BOT_COMMIT="b7c6a05d82b157970fbf2382ac471b2de739bf00"
 
 SRC_URI="
 	amd64? (
