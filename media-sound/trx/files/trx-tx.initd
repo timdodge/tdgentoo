@@ -1,0 +1,35 @@
+#!/sbin/openrc-run
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+name="trx-tx"
+description="moOde multiroom audio transmitter (trx)"
+
+: "${TRX_BIN:=/usr/bin/tx}"
+: "${TRX_DEVICE:=trx_send}"
+: "${TRX_HOST:=239.0.0.1}"
+: "${TRX_PORT:=1350}"
+: "${TRX_BUFFER:=64}"
+: "${TRX_FRAME:=960}"
+: "${TRX_RATE:=48000}"
+: "${TRX_CHANNELS:=2}"
+: "${TRX_BITRATE:=128}"
+: "${TRX_RTPRIO:=45}"
+
+command="${TRX_BIN}"
+command_args="-d ${TRX_DEVICE} -h ${TRX_HOST} -p ${TRX_PORT} -m ${TRX_BUFFER} -f ${TRX_FRAME} -r ${TRX_RATE} -c ${TRX_CHANNELS} -b ${TRX_BITRATE} -R ${TRX_RTPRIO} ${TRX_EXTRA_OPTS}"
+command_background=true
+pidfile="/run/${RC_SVCNAME}.pid"
+output_log="/var/log/${RC_SVCNAME}.log"
+error_log="/var/log/${RC_SVCNAME}.log"
+retry="TERM/5/KILL/2"
+
+depend() {
+	need net localmount
+	use alsasound
+	after alsasound
+}
+
+start_pre() {
+	checkpath -f -m 0644 "${error_log}"
+}

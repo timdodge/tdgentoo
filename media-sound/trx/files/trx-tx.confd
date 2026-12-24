@@ -1,0 +1,20 @@
+# Binary path (change to /usr/bin/trx-tx if renamed in the ebuild)
+#TRX_BIN="/usr/bin/tx"
+
+# ALSA capture device and multicast destination
+TRX_DEVICE="trx_send"
+TRX_HOST="239.0.0.1"
+TRX_PORT="1350"
+
+# Audio/encoding parameters (moOde multiroom defaults)
+TRX_BUFFER="64"
+TRX_FRAME="960"
+TRX_RATE="48000"
+TRX_CHANNELS="2"
+TRX_BITRATE="128"
+
+# SCHED_FIFO realtime priority
+TRX_RTPRIO="45"
+
+# Extra options (e.g. "-v 2"). Do not pass -D; OpenRC handles daemonising.
+TRX_EXTRA_OPTS=""
