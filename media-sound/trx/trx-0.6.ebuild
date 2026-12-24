@@ -16,6 +16,7 @@ KEYWORDS="~amd64 ~arm ~arm64"
 RDEPEND="
 	media-libs/alsa-lib
 	media-libs/opus
+	net-libs/bctoolbox:=
 	net-libs/ortp:=
 "
 DEPEND="${RDEPEND}"
@@ -28,7 +29,7 @@ src_compile() {
 	emake \
 		LDLIBS_ASOUND="$("$(tc-getPKG_CONFIG)" --libs alsa)" \
 		LDLIBS_OPUS="$("$(tc-getPKG_CONFIG)" --libs opus)" \
-		LDLIBS_ORTP="$("$(tc-getPKG_CONFIG)" --libs ortp)"
+		LDLIBS_ORTP="$("$(tc-getPKG_CONFIG)" --libs ortp bctoolbox)"
 }
 
 src_install() {
