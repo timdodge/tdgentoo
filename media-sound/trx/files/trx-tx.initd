@@ -5,7 +5,7 @@
 name="trx-tx"
 description="moOde multiroom audio transmitter (trx)"
 
-: "${TRX_BIN:=/usr/bin/tx}"
+: "${TRX_BIN:=/usr/bin/trx-tx}"
 : "${TRX_DEVICE:=trx_send}"
 : "${TRX_HOST:=239.0.0.1}"
 : "${TRX_PORT:=1350}"
